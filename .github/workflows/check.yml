@@ -1,0 +1,23 @@
+name: Check
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # The same command as in the README, on a computer that does not know this repository.
+      - run: |
+          [ "$RUNNER_OS" = macOS ] || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install akacolf/fit/fit
+          brew test akacolf/fit/fit
+          "$(brew --prefix)/bin/fit" --version
