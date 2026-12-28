@@ -1,0 +1,36 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the formula of the latest release
+        run: |
+          curl -fsSL --retry 3 -o new.rb https://github.com/akacolf/fit/releases/latest/download/fit.rb
+          ruby -c new.rb
+          mv new.rb Formula/fit.rb
+      - name: Install it, if it is a new one
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "nothing new"; exit; fi
+          version=$(sed -n 's#.*/download/v\([^/]*\)/.*#\1#p' Formula/fit.rb | head -1)
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew tap-new --no-git akacolf/check
+          cp Formula/fit.rb "$(brew --repository akacolf/check)/Formula/"
+          brew install akacolf/check/fit
+          brew test akacolf/check/fit
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/fit.rb
+          git commit -m "Update fit to $version"
+          git push
