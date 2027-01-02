@@ -5,23 +5,23 @@ class Fit < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/akacolf/fit/releases/download/v0.18.2/fit-v0.18.2-aarch64-apple-darwin.tar.gz"
-      sha256 "2dfff6e6ad6c2f8b703a1666f88030fa91afccf2127b6d0cee7d431a981fefaa"
+      url "https://github.com/akacolf/fit/releases/download/v0.18.3/fit-v0.18.3-aarch64-apple-darwin.tar.gz"
+      sha256 "d797bc4cc3225ff79adc08cdeb372a48b433cbd632eeb4f4dbe8fd7df7571d1c"
     end
     on_intel do
-      url "https://github.com/akacolf/fit/releases/download/v0.18.2/fit-v0.18.2-x86_64-apple-darwin.tar.gz"
-      sha256 "50ea07c2ab20be7c9c61301866bf80e15ea5bf0895b95ddd42d48a83b823e085"
+      url "https://github.com/akacolf/fit/releases/download/v0.18.3/fit-v0.18.3-x86_64-apple-darwin.tar.gz"
+      sha256 "3cfde337738730bbf07226a32060366c46b8aac6ff717d291193599339860a08"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/akacolf/fit/releases/download/v0.18.2/fit-v0.18.2-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "acd5a3524e9b8e7b8b649d3227a1d1470a2f3b25ffaaf4e32ac52faaa8e5b005"
+      url "https://github.com/akacolf/fit/releases/download/v0.18.3/fit-v0.18.3-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "6771f4069176f11ed8e945af31e4507ed3458da8916980d6e64c0fafcbec8f3b"
     end
     on_intel do
-      url "https://github.com/akacolf/fit/releases/download/v0.18.2/fit-v0.18.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "79b6321efbb2adf912bc5e091ec927d42375430f03d98c55651930204d8ddcc7"
+      url "https://github.com/akacolf/fit/releases/download/v0.18.3/fit-v0.18.3-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "154a796fbeefcaaf572afd58af3e183003fc89e646877096f58e54b25a6b5c56"
     end
   end
 
